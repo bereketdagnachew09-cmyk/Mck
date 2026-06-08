@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; script-src * 'unsafe-inline' 'unsafe-eval' data: blob:; connect-src *; img-src * data: blob:; style-src * 'unsafe-inline';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>McDonald's VIP Platform - Complete System</title>
+    <style>
+        /* ሙሉ CSS እዚህ ይቀጥላል... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f12;
+            color: #ffffff;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.7);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .page, .auth-container {
+            display: none;
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        .active-page { display: block !important; }
+        .active-auth { display: flex !important; }
+
+        .auth-container {
+            padding: 40px 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #121214 0%, #1a1a24 100%);
+            min-height: 100vh;
+        }
+
+        .auth-logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .auth-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #FFC72C;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .phone-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .country-code {
+            background-color: #23232e;
+            border: 1px solid #333344;
+            border-radius: 10px;
+            color: #a3a3a3;
+            padding: 15px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: #23232e;
+            border: 1px solid #333344;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #FFC72C;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #DA291C 0%, #FFC72C 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(218, 41, 28, 0.3);
+        }
+
+        .switch-auth {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #b3b3b3;
+            cursor: pointer;
+        }
+
+        .switch-auth span {
+            color: #FFC72C;
+            font-weight: bold;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #161622;
+            border-bottom: 1px solid #232334;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mcd-logo {
+            width: 32px;
+            height: 32px;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FFC72C;
+        }
+
+        .admin-badge-header {
+            background: linear-gradient(90deg, #DA291C, #FFC72C);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .home-balance-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #161622 100%);
+            margin: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #232334;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .deposit-btn, .withdraw-btn, .send-btn {
+            background: linear-gradient(90deg, #00A4E4 0%, #0088cc 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .withdraw-btn {
+            background: linear-gradient(90deg, #e67e22 0%, #d35400 100%);
+        }
+
+        .send-btn {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        }
+
+        .balance-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .banner {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=600') no-repeat center center/cover;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 20px 15px;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: #9aa8bd;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background-color: #1a1a26;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+            font-size: 20px;
+            border: 1px solid #28283d;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            background-color: #13131a;
+            border-bottom: 1px solid #1f1f2e;
+        }
+
+        .tab-item {
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #8997ad;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-item.active-tab {
+            color: #FFC72C;
+            border-bottom: 2px solid #FFC72C;
+        }
+
+        .product-list {
+            padding: 15px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-content {
+            display: block;
+        }
+
+        .product-card {
+            background-color: #161622;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid #232334;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 160px;
+        }
+
+        .product-details {
+            padding: 15px;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .buy-btn {
+            background: linear-gradient(90deg, #1f2d42 0%, #152030 100%);
+            color: #FFC72C;
+            border: 1px solid #FFC72C;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #929db0;
+        }
+
+        .info-value {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .profile-container {
+            background: linear-gradient(180deg, #0e2954 0%, #0f0f12 40%);
+            min-height: 100vh;
+        }
+
+        .profile-header-new {
+            padding: 30px 20px 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .avatar-new {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFC72C, #DA291C);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .avatar-new:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-edit-icon {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: #23232e;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            border: 2px solid #FFC72C;
+        }
+
+        .user-info-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .user-id-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .vip-progress-card {
+            background-color: rgba(255, 255, 255, 0.06);
+            margin: 0 15px 20px 15px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .vip-progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .vip-progress-bar-fill {
+            width: 0%; 
+            height: 100%;
+            background: linear-gradient(90deg, #FFC72C, #DA291C);
+            transition: width 0.5s ease;
+        }
+
+        .stats-display-card {
+            background-color: rgba(255, 255, 255, 0.08);
+            margin: 0 15px 20px 15px;
+            border-radius: 16px;
+            padding: 20px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-grid-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+        }
+
+        .stats-grid-row:first-child {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 15px;
+        }
+
+        .stat-box-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-value-num {
+            font-size: 14px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .stat-label-text {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .profile-menu-container {
+            background-color: #161622;
+            margin: 0 15px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #232334;
+            margin-bottom: 20px;
+        }
+
+        .profile-menu-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #1f1f30;
+            cursor: pointer;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .profile-menu-row:last-child {
+            border-bottom: none;
+        }
+
+        .menu-left-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .send-card, .order-card {
+            background-color: #161622;
+            margin: 15px;
+            border-radius: 16px;
+            border: 1px solid #232334;
+            overflow: hidden;
+        }
+
+        .section-title {
+            padding: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #FFC72C;
+            border-bottom: 1px solid #232334;
+            background-color: #13131a;
+        }
+
+        .section-content {
+            padding: 15px;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 15px;
+            background-color: #23232e;
+            border: 1px solid #333344;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+        }
+
+        .limit-text {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .quick-amounts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quick-btn {
+            background-color: #23232e;
+            border: 1px solid #333344;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover, .quick-btn:active {
+            background-color: #FFC72C;
+            color: #000;
+        }
+
+        .account-box {
+            background-color: #0a0a10;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .account-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #232334;
+        }
+
+        .account-row:last-child {
+            border-bottom: none;
+        }
+
+        .account-label {
+            font-size: 13px;
+            color: #a0aec0;
+        }
+
+        .account-value {
+            font-size: 14px;
+            font-weight: bold;
+            color: #FFC72C;
+        }
+
+        .copy-btn {
+            background-color: #23232e;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #FFC72C;
+            cursor: pointer;
+        }
+
+        .warning-text {
+            text-align: center;
+            font-size: 11px;
+            color: #DA291C;
+            margin: 10px 15px;
+            padding: 8px;
+            background-color: rgba(218, 41, 28, 0.1);
+            border-radius: 8px;
+        }
+
+        .withdrawal-history, .transaction-history, .orders-list, .users-list, .requests-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .history-item, .transaction-item, .order-item, .user-item, .request-item {
+            padding: 12px;
+            border-bottom: 1px solid #232334;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .order-details {
+            flex: 1;
+        }
+
+        .order-status-active {
+            color: #10b981;
+            font-size: 11px;
+        }
+
+        .order-status-completed {
+            color: #6b7280;
+            font-size: 11px;
+        }
+
+        .daily-income {
+            color: #FFC72C;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #23232e;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFC72C, #DA291C);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .status-pending { color: #f59e0b; }
+        .status-successful { color: #10b981; }
+        .status-rejected { color: #ef4444; }
+
+        .approve-btn, .reject-btn {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            cursor: pointer;
+            border: none;
+            margin: 0 4px;
+        }
+
+        .approve-btn {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .reject-btn {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .view-screenshot-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .amount-positive { color: #10b981; }
+        .amount-negative { color: #f59e0b; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background-color: #161622;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #232334;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: #718096;
+            cursor: pointer;
+        }
+
+        .nav-item.active-nav {
+            color: #FFC72C;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1a1a2e;
+            border-left: 4px solid #FFC72C;
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: none;
+            z-index: 200;
+            max-width: 90%;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #161622;
+            border-radius: 20px;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #FFC72C;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .screenshot-img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background-color: #23232e;
+            font-size: 30px;
+        }
+
+        .color-option.selected {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .screenshot-upload {
+            width: 100%;
+            padding: 20px;
+            background-color: #0a0a10;
+            border: 2px dashed #333344;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .screenshot-upload:hover {
+            border-color: #FFC72C;
+        }
+
+        .screenshot-preview {
+            margin-top: 10px;
+            max-width: 100%;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .search-box {
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            background-color: #23232e;
+            border: 1px solid #333344;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .view-details-btn {
+            background-color: #FFC72C;
+            color: #000;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .count-badge {
+            background-color: #DA291C;
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== AUTH PAGES ==================== -->
+    <div id="page-register" class="auth-container active-auth">
+        <img class="auth-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" alt="Mcd Logo">
+        <div class="auth-title">McDonald's VIP</div>
+        
+        <div class="input-group">
+            <div class="phone-input-wrapper">
+                <div class="country-code">+251</div>
+                <input type="tel" id="reg-phone" placeholder="Enter your phone number">
+            </div>
+        </div>
+        <div class="input-group">
+            <input type="text" id="reg-nickname" placeholder="Enter your nickname">
+        </div>
+        <div class="input-group">
+            <input type="text" id="reg-fullname" placeholder="Enter your full name">
+        </div>
+        <div class="input-group">
+            <input type="email" id="reg-email" placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+            <input type="password" id="reg-password" placeholder="Enter your password">
+        </div>
+        <div class="input-group">
+            <input type="password" id="reg-confirm-password" placeholder="Confirm your password">
+        </div>
+        
+        <button class="auth-btn" onclick="processRegister()">Register Now</button>
+        <div class="switch-auth" onclick="switchAuthPage('page-login')">Already have an account? <span>Login Now</span></div>
+    </div>
+
+    <div id="page-login" class="auth-container">
+        <img class="auth-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" alt="Mcd Logo">
+        <div class="auth-title">McDonald's VIP Login</div>
+        
+        <div class="input-group">
+            <input type="tel" id="login-phone" placeholder="Enter your phone number or User ID">
+        </div>
+        <div class="input-group">
+            <input type="password" id="login-password" placeholder="Enter your password">
+        </div>
+        
+        <button class="auth-btn" onclick="processLogin()">Login Now</button>
+        <div class="switch-auth" onclick="switchAuthPage('page-register')">Don't have an account? <span>Register Now</span></div>
+    </div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="page-home" class="page">
+        <div class="header">
+            <div class="logo-section">
+                <img class="mcd-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" alt="Mcd">
+                <span class="brand-name">McDonald's VIP</span>
+            </div>
+            <div id="adminHeaderBadge" style="display: none;" class="admin-badge-header">👑 ADMIN</div>
+        </div>
+
+        <div class="home-balance-card">
+            <div>
+                <div style="font-size: 13px; color: #a0aec0;">My Balance</div>
+                <div style="font-size: 22px; font-weight: bold; color: #FFC72C; margin-top: 4px;">ETB <span id="home-balance-display">0.00</span></div>
+            </div>
+            <div class="balance-buttons">
+                <button class="deposit-btn" onclick="showDepositPage()">➕ Deposit</button>
+                <button class="withdraw-btn" onclick="showWithdrawPage()">📤 Withdraw</button>
+                <button class="send-btn" onclick="showSendMoneyPage()">📨 Send</button>
+            </div>
+        </div>
+
+        <div class="banner"></div>
+
+        <div class="actions-grid">
+            <div class="action-item" onclick="showDepositPage()">
+                <div class="action-icon" style="color: #eab308;">💰</div>Deposit
+            </div>
+            <div class="action-item" onclick="showWithdrawPage()">
+                <div class="action-icon" style="color: #e67e22;">📤</div>Withdraw
+            </div>
+            <div class="action-item" onclick="showSendMoneyPage()">
+                <div class="action-icon" style="color: #10b981;">📨</div>Send
+            </div>
+            <div class="action-item" onclick="changeTab('profile')">
+                <div class="action-icon" style="color: #3b82f6;">👤</div>My Account
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div id="tab-btn-stable" class="tab-item active-tab" onclick="switchTab('stable')">Stable</div>
+            <div id="tab-btn-vip" class="tab-item" onclick="switchTab('vip')">VIP</div>
+            <div id="tab-btn-activity" class="tab-item" onclick="switchTab('activity')">Activity</div>
+        </div>
+
+        <div class="product-list">
+            <div id="tab-content-stable" class="tab-content active-content">
+                <div class="product-card">
+                    <div class="product-img" style="background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500') center/cover;"></div>
+                    <div class="product-details">
+                        <div class="product-header">
+                            <div class="product-title">McDonald's Share 1 🍔</div>
+                            <button class="buy-btn" onclick="processProductPurchase(500, 150, 50, 'McDonald\'s Share 1 🍔', true)">Buy</button>
+                        </div>
+                        <div class="info-row"><span>Price</span><span class="info-value">ETB 500.00</span></div>
+                        <div class="info-row"><span>Days</span><span class="info-value">50</span></div>
+                        <div class="info-row"><span>Daily income</span><span class="info-value">ETB 150.00</span></div>
+                        <div class="info-row"><span>Total income</span><span class="info-value">ETB 7,500.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img" style="background: url('https://images.unsplash.com/photo-1571066811602-71683a3f680d?q=80&w=500') center/cover;"></div>
+                    <div class="product-details">
+                        <div class="product-header">
+                            <div class="product-title">McDonald's Share 2 🍕</div>
+                            <button class="buy-btn" onclick="processProductPurchase(1500, 465, 50, 'McDonald\'s Share 2 🍕', false)">Buy</button>
+                        </div>
+                        <div class="info-row"><span>Price</span><span class="info-value">ETB 1,500.00</span></div>
+                        <div class="info-row"><span>Days</span><span class="info-value">50</span></div>
+                        <div class="info-row"><span>Daily income</span><span class="info-value">ETB 465.00</span></div>
+                        <div class="info-row"><span>Total income</span><span class="info-value">ETB 23,250.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img" style="background: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=500') center/cover;"></div>
+                    <div class="product-details">
+                        <div class="product-header">
+                            <div class="product-title">McDonald's Premium 1 🍖</div>
+                            <button class="buy-btn" onclick="processProductPurchase(1500, 170, 20, 'McDonald\'s Premium 1 🍖', false)">Buy</button>
+                        </div>
+                        <div class="info-row"><span>Price</span><span class="info-value">ETB 1500.00</span></div>
+                        <div class="info-row"><span>Days</span><span class="info-value">20</span></div>
+                        <div class="info-row"><span>Daily income</span><span class="info-value">ETB 170.00</span></div>
+                        <div class="info-row"><span>Total income</span><span class="info-value">ETB 3400.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img" style="background: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500') center/cover;"></div>
+                    <div class="product-details">
+                        <div class="product-header">
+                            <div class="product-title">McDonald's Premium 2 🍕</div>
+                            <button class="buy-btn" onclick="processProductPurchase(3000, 350, 20, 'McDonald\'s Premium 2 🍕', false)">Buy</button>
+                        </div>
+                        <div class="info-row"><span>Price</span><span class="info-value">ETB 3000.00</span></div>
+                        <div class="info-row"><span>Days</span><span class="info-value">20</span></div>
+                        <div class="info-row"><span>Daily income</span><span class="info-value">ETB 350.00</span></div>
+                        <div class="info-row"><span>Total income</span><span class="info-value">ETB 7000.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img" style="background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=500') center/cover;"></div>
+                    <div class="product-details">
+                        <div class="product-header">
+                            <div class="product-title">McDonald's Premium 3 🥩</div>
+                            <button class="buy-btn" onclick="processProductPurchase(6000, 730, 20, 'McDonald\'s Premium 3 🥩', false)">Buy</button>
+                        </div>
+                        <div class="info-row"><span>Price</span><span class="info-value">ETB 6000.00</span></div>
+                        <div class="info-row"><span>Days</span><span class="info-value">20</span></div>
+                        <div class="info-row"><span>Daily income</span><span class="info-value">ETB 730.00</span></div>
+                        <div class="info-row"><span>Total income</span><span class="info-value">ETB 14600.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img" style="background: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500') center/cover;"></div>
+                    <div class="product-details">
+                        <div class="product-header">
+                            <div class="product-title">McDonald's Elite Share 💎</div>
+                            <button class="buy-btn" onclick="processProductPurchase(12000, 1400, 17, 'McDonald\'s Elite Share 💎', false)">Buy</button>
+                        </div>
+                        <div class="info-row"><span>Price</span><span class="info-value">ETB 12000.00</span></div>
+                        <div class="info-row"><span>Days</span><span class="info-value">17</span></div>
+                        <div class="info-row"><span>Daily income</span><span class="info-value">ETB 1400.00</span></div>
+                        <div class="info-row"><span>Total income</span><span class="info-value">ETB 23800.00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-content-vip" class="tab-content">
+                <div class="product-card">
+                    <div class="product-img" style="background: linear-gradient(135deg, #DA291C, #FFC72C); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: white;">VIP 1 🔥</div>
+                    <div class="product-details">
+                        <div class="product-header">
+                            <div class="product-title">VIP Fast Growth 1</div>
+                            <button class="buy-btn" onclick="processProductPurchase(400, 250, 3, 'VIP Fast Growth 1', false)">Buy</button>
+                        </div>
+                        <div class="info-row"><span>Price</span><span class="info-value">ETB 400.00</span></div>
+                        <div class="info-row"><span>Days</span><span class="info-value">3</span></div>
+                        <div class="info-row"><span>Daily income</span><span class="info-value">ETB 250.00</span></div>
+                        <div class="info-row"><span>Total income</span><span class="info-value">ETB 750.00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-content-activity" class="tab-content">
+                <div style="text-align: center; color: #a0aec0; padding: 40px 0; font-size: 14px;">🎉 No active events right now.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PROFILE PAGE ==================== -->
+    <div id="page-profile" class="page profile-container">
+        <div class="profile-header-new">
+            <div class="avatar-new" id="profileAvatar" onclick="openAvatarModal()">
+                <span id="avatarText">👤</span>
+                <div class="avatar-edit-icon">✎</div>
+            </div>
+            <div class="user-info-text">
+                <span id="profile-name" style="font-size: 16px; font-weight: bold;">User</span>
+                <span id="profile-id" class="user-id-text">ID: ---</span>
+                <span id="profile-phone" class="user-id-text">Phone: ---</span>
+            </div>
+        </div>
+
+        <div class="vip-progress-card">
+            <div style="font-size: 13px; margin-bottom: 5px;" id="profile-vip-text">VIP Level: 0 (Locked)</div>
+            <div class="vip-progress-bar-bg"><div class="vip-progress-bar-fill" id="profile-vip-progress"></div></div>
+        </div>
+
+        <div class="stats-display-card">
+            <div class="stats-grid-row">
+                <div class="stat-box-item"><span class="stat-value-num" id="stat-balance-profile">ETB 0.00</span><span class="stat-label-text">Current Balance</span></div>
+                <div class="stat-box-item"><span class="stat-value-num" id="stat-total-invested">ETB 0.00</span><span class="stat-label-text">Total Invested</span></div>
+                <div class="stat-box-item"><span class="stat-value-num" id="stat-total-earned">ETB 0.00</span><span class="stat-label-text">Total Earned</span></div>
+            </div>
+            <div class="stats-grid-row" style="margin-top: 15px;">
+                <div class="stat-box-item"><span class="stat-value-num" id="stat-total-orders">0</span><span class="stat-label-text">My Orders</span></div>
+                <div class="stat-box-item"><span class="stat-value-num" id="stat-expected-income">ETB 0.00</span><span class="stat-label-text">Expected Income</span></div>
+                <div class="stat-box-item"><span class="stat-value-num" style="color:#10b981;">Active</span><span class="stat-label-text">Status</span></div>
+            </div>
+        </div>
+
+        <div class="profile-menu-container">
+            <div class="profile-menu-row" onclick="showAccountDetails()">
+                <div class="menu-left-content">👤 <span>Account Details</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" onclick="showMyOrders()">
+                <div class="menu-left-content">📦 <span>My Orders</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" onclick="showTransactionHistory()">
+                <div class="menu-left-content">📊 <span>Transaction History</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" id="adminRequestsMenu" style="display:none;" onclick="showAdminRequests()">
+                <div class="menu-left-content">📋 <span>Deposit/Withdraw Requests</span><span id="requestBadge" class="count-badge" style="display:none;">0</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" id="adminUsersMenu" style="display:none;" onclick="showUsersList()">
+                <div class="menu-left-content">👥 <span>Users Info (Admin)</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" onclick="showAboutUs()">
+                <div class="menu-left-content">ℹ️ <span>About Us</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" onclick="showPlatformRules()">
+                <div class="menu-left-content">📋 <span>Platform Rules</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" onclick="showCustomerService()">
+                <div class="menu-left-content">🎧 <span>Customer Service</span></div><span>❯</span>
+            </div>
+            <div class="profile-menu-row" onclick="logout()">
+                <div class="menu-left-content" style="color: #DA291C;">🚪 <span>Secure Exit</span></div><span>❯</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MY ORDERS PAGE ==================== -->
+    <div id="page-orders" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="goBackToProfile()">←</span>
+            <span class="page-title">My Orders</span>
+        </div>
+        <div class="send-card">
+            <div class="section-content orders-list" id="myOrdersList">
+                <div style="text-align:center;color:#718096;padding:20px;">Loading orders...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN REQUESTS PAGE ==================== -->
+    <div id="page-admin-requests" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="goBackToProfile()">←</span>
+            <span class="page-title">Deposit/Withdraw Requests</span>
+        </div>
+        <div class="send-card">
+            <div class="section-title">💰 Deposit Requests</div>
+            <div class="section-content requests-list" id="depositRequestsList">
+                <div style="text-align:center;color:#718096;padding:20px;">No deposit requests</div>
+            </div>
+        </div>
+        <div class="send-card">
+            <div class="section-title">📤 Withdrawal Requests</div>
+            <div class="section-content requests-list" id="withdrawRequestsList">
+                <div style="text-align:center;color:#718096;padding:20px;">No withdrawal requests</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== USERS LIST PAGE (ADMIN ONLY) ==================== -->
+    <div id="page-users" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="goBackToProfile()">←</span>
+            <span class="page-title">Users Management (Admin)</span>
+        </div>
+        <div class="send-card">
+            <div class="section-content">
+                <div class="search-box">
+                    <input type="text" id="userSearch" placeholder="Search by ID, Name or Phone..." onkeyup="filterUsers()">
+                </div>
+                <div class="users-list" id="usersList">
+                    <div style="text-align:center;color:#718096;padding:20px;">Loading users...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== USER DETAILS MODAL ==================== -->
+    <div id="userDetailsModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:#FFC72C;margin-bottom:15px;">User Details</h3>
+            <div id="userDetailsContent"></div>
+            <button class="auth-btn" onclick="closeUserDetailsModal()" style="margin-top:15px;">Close</button>
+        </div>
+    </div>
+
+    <!-- ==================== SCREENSHOT MODAL ==================== -->
+    <div id="screenshotModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:#FFC72C;margin-bottom:15px;">Payment Screenshot</h3>
+            <img id="screenshotModalImg" class="screenshot-img" alt="Screenshot">
+            <button class="auth-btn" onclick="closeScreenshotModal()" style="margin-top:15px;">Close</button>
+        </div>
+    </div>
+
+    <!-- ==================== SEND MONEY PAGE ==================== -->
+    <div id="page-send" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="hideSendMoneyPage()">←</span>
+            <span class="page-title">Send Money</span>
+        </div>
+
+        <div class="send-card">
+            <div class="section-title">📨 Send to User</div>
+            <div class="section-content">
+                <div class="input-group">
+                    <input type="text" id="recipientId" placeholder="Enter recipient User ID (e.g., 00001)">
+                </div>
+                <div class="input-group">
+                    <input type="number" id="sendAmount" class="amount-input" placeholder="Enter amount in ETB">
+                </div>
+                <div class="limit-text">⚠️ Minimum: 10 ETB | Maximum: 50,000 ETB</div>
+                <button class="auth-btn" onclick="sendMoney()" style="margin-top:15px;">📤 Send Money</button>
+            </div>
+        </div>
+
+        <div class="send-card" id="adminPanelCard" style="display:none;">
+            <div class="section-title">👑 Admin Quick Send</div>
+            <div class="section-content">
+                <div class="input-group">
+                    <input type="text" id="adminRecipientId" placeholder="Enter user ID to send money">
+                </div>
+                <div class="input-group">
+                    <input type="number" id="adminSendAmount" class="amount-input" placeholder="Enter amount">
+                </div>
+                <button class="auth-btn" onclick="sendMoneyAsAdmin()" style="background:linear-gradient(90deg,#DA291C,#FFC72C);">👑 Send from Admin Balance</button>
+                <div id="adminBalanceInfo" style="text-align:center;color:#FFC72C;padding:10px;margin-top:10px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TRANSACTION HISTORY PAGE ==================== -->
+    <div id="page-transactions" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="goBackToProfile()">←</span>
+            <span class="page-title">Transaction History</span>
+        </div>
+        <div class="send-card">
+            <div class="section-content transaction-history" id="transactionHistoryList">
+                <div style="text-align:center;color:#718096;padding:20px;">Loading transactions...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DEPOSIT PAGE ==================== -->
+    <div id="page-deposit" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="hideDepositPage()">←</span>
+            <span class="page-title">Deposit via Telebirr/CBE</span>
+        </div>
+
+        <div class="send-card">
+            <div class="section-title">💰 Enter Amount</div>
+            <div class="section-content">
+                <input type="number" id="amountInput" class="amount-input" placeholder="Enter amount in ETB" value="500">
+                <div class="limit-text">⚠️ Minimum: 500 ETB | Maximum: 10,000 ETB</div>
+                <div class="quick-amounts">
+                    <button class="quick-btn" onclick="setAmount(500)">500 ETB</button>
+                    <button class="quick-btn" onclick="setAmount(1000)">1,000 ETB</button>
+                    <button class="quick-btn" onclick="setAmount(2000)">2,000 ETB</button>
+                    <button class="quick-btn" onclick="setAmount(5000)">5,000 ETB</button>
+                    <button class="quick-btn" onclick="setAmount(10000)">10,000 ETB</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="send-card">
+            <div class="section-title">🏦 Send Payment To</div>
+            <div class="section-content">
+                <div class="account-box">
+                    <div class="account-row">
+                        <span class="account-label">Account Name</span>
+                        <span class="account-value">shanbel</span>
+                        <button class="copy-btn" onclick="copyText('shanbel')">Copy</button>
+                    </div>
+                    <div class="account-row">
+                        <span class="account-label">Account Number</span>
+                        <span class="account-value">0975751260</span>
+                        <button class="copy-btn" onclick="copyText('0975751260')">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="send-card">
+            <div class="section-title">📝 Transaction Code</div>
+            <div class="section-content">
+                <input type="text" id="transactionCode" class="amount-input" placeholder="FT123456789012 or CBE reference number" style="font-size: 14px;">
+            </div>
+        </div>
+
+        <div class="send-card">
+            <div class="section-title">📸 Screenshot (Optional)</div>
+            <div class="section-content">
+                <div class="screenshot-upload" onclick="document.getElementById('screenshotInput').click()">
+                    <span>📷 Click to upload screenshot</span>
+                    <input type="file" id="screenshotInput" accept="image/*" style="display:none" onchange="previewScreenshot(this)">
+                </div>
+                <img id="screenshotPreview" class="screenshot-preview" alt="Preview">
+            </div>
+        </div>
+
+        <button class="auth-btn" onclick="submitDepositRequest()">✅ Submit Deposit Request</button>
+        <div class="warning-text">⚠️ After submitting, admin will review your request. Status will change to "successful" after 10 minutes.</div>
+    </div>
+
+    <!-- ==================== WITHDRAW PAGE ==================== -->
+    <div id="page-withdraw" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="hideWithdrawPage()">←</span>
+            <span class="page-title">Withdraw Funds</span>
+        </div>
+
+        <div class="send-card">
+            <div class="section-title">💰 Withdrawal Amount</div>
+            <div class="section-content">
+                <input type="number" id="withdrawAmount" class="amount-input" placeholder="Enter amount in ETB">
+                <div class="limit-text">⚠️ Minimum: 500 ETB | Maximum: 50,000 ETB per day</div>
+                <div class="quick-amounts">
+                    <button class="quick-btn" onclick="setWithdrawAmount(500)">500 ETB</button>
+                    <button class="quick-btn" onclick="setWithdrawAmount(1000)">1,000 ETB</button>
+                    <button class="quick-btn" onclick="setWithdrawAmount(5000)">5,000 ETB</button>
+                    <button class="quick-btn" onclick="setWithdrawAmount(10000)">10,000 ETB</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="send-card">
+            <div class="section-title">🏦 Withdrawal Information</div>
+            <div class="section-content">
+                <div class="input-group">
+                    <input type="text" id="withdrawPhone" placeholder="Enter your Telebirr/CBE phone number" style="width:100%">
+                </div>
+                <div class="input-group">
+                    <select id="withdrawMethod" style="width:100%">
+                        <option value="telebirr">Telebirr</option>
+                        <option value="cbe">CBE Birr</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button class="auth-btn" onclick="submitWithdrawRequest()">📤 Submit Withdrawal Request</button>
+
+        <div class="send-card">
+            <div class="section-title">📋 My Withdrawal History</div>
+            <div class="section-content withdrawal-history" id="withdrawalHistory">
+                <div style="text-align:center;color:#718096;padding:20px;">No withdrawal requests yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ACCOUNT DETAILS PAGE ==================== -->
+    <div id="page-account-details" class="page">
+        <div class="deposit-header">
+            <span class="back-btn" onclick="goBackToProfile()">←</span>
+            <span class="page-title">Account Details</span>
+        </div>
+        <div class="send-card">
+            <div class="section-content">
+                <div class="account-box">
+                    <div class="account-row"><span class="account-label">User ID</span><span class="account-value" id="detail-userid">-</span></div>
+                    <div class="account-row"><span class="account-label">Full Name</span><span class="account-value" id="detail-fullname">-</span></div>
+                    <div class="account-row"><span class="account-label">Nickname</span><span class="account-value" id="detail-nickname">-</span></div>
+                    <div class="account-row"><span class="account-label">Phone Number</span><span class="account-value" id="detail-phone">-</span></div>
+                    <div class="account-row"><span class="account-label">Email</span><span class="account-value" id="detail-email">-</span></div>
+                    <div class="account-row"><span class="account-label">Member Since</span><span class="account-value" id="detail-joindate">-</span></div>
+                    <div class="account-row"><span class="account-label">VIP Level</span><span class="account-value" id="detail-vip">0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== OTHER PAGES ==================== -->
+    <div id="page-about" class="page">
+        <div class="deposit-header"><span class="back-btn" onclick="goBackToProfile()">←</span><span class="page-title">About Us</span></div>
+        <div class="send-card"><div class="section-content"><div style="text-align:center;padding:20px;"><img class="auth-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" style="width:60px;"><h3 style="color:#FFC72C;margin:15px 0;">McDonald's VIP Platform</h3><p style="color:#a0aec0;">Version 2.0 | © 2025</p></div></div></div>
+    </div>
+
+    <div id="page-rules" class="page">
+        <div class="deposit-header"><span class="back-btn" onclick="goBackToProfile()">←</span><span class="page-title">Platform Rules</span></div>
+        <div class="send-card"><div class="section-content"><p style="color:#a0aec0;">Min Deposit: 500 ETB | Max: 10,000 ETB<br>Min Withdraw: 500 ETB | Max: 50,000 ETB/day</p></div></div>
+    </div>
+
+    <div id="page-customer" class="page">
+        <div class="deposit-header"><span class="back-btn" onclick="goBackToProfile()">←</span><span class="page-title">Customer Service</span></div>
+        <div class="send-card"><div class="section-content"><div style="text-align:center;"><button class="auth-btn" onclick="window.open('https://t.me/McDonald_support1', '_blank')">Contact Support</button></div></div></div>
+    </div>
+
+    <!-- ==================== AVATAR MODAL ==================== -->
+    <div id="avatarModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:#FFC72C;margin-bottom:15px;">Choose Avatar</h3>
+            <div id="avatarOptions"></div>
+            <button class="auth-btn" onclick="closeAvatarModal()" style="margin-top:15px;">Close</button>
+        </div>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <div id="global-nav" class="bottom-nav" style="display: none;">
+        <div id="nav-home" class="nav-item active-nav" onclick="changeTab('home')"><div class="nav-icon">🏠</div>Home</div>
+        <div id="nav-profile" class="nav-item" onclick="changeTab('profile')"><div class="nav-icon">👤</div>My</div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // ሙሉ JavaScript ኮድ እዚህ ይቀጥላል...
+        let users = JSON.parse(localStorage.getItem('mcd_users') || '[]');
+        let currentUser = null;
+        let allOrders = JSON.parse(localStorage.getItem('mcd_orders') || '[]');
+        let transactions = JSON.parse(localStorage.getItem('mcd_transactions') || '[]');
+        let depositRequests = JSON.parse(localStorage.getItem('mcd_deposit_requests') || '[]');
+        let withdrawalRequests = JSON.parse(localStorage.getItem('mcd_withdrawals') || '[]');
+        let nextUserId = parseInt(localStorage.getItem('next_user_id') || '1');
+        
+        let currentUserBalance = 0.00;
+        let totalInvestedAmount = 0.00;
+        let totalEarnedAmount = 0.00;
+        let totalOrdersCount = 0;
+        let totalExpectedIncome = 0.00;
+        let currentUserVipLevel = 0;
+        let dailyWithdrawnToday = 0;
+
+        const ADMIN_ID = "00002";
+
+        const products = {
+            'McDonald\'s Share 1 🍔': { price: 500, dailyIncome: 150, days: 50, totalIncome: 7500 },
+            'McDonald\'s Share 2 🍕': { price: 1500, dailyIncome: 465, days: 50, totalIncome: 23250 },
+            'McDonald\'s Premium 1 🍖': { price: 1500, dailyIncome: 170, days: 20, totalIncome: 3400 },
+            'McDonald\'s Premium 2 🍕': { price: 3000, dailyIncome: 350, days: 20, totalIncome: 7000 },
+            'McDonald\'s Premium 3 🥩': { price: 6000, dailyIncome: 730, days: 20, totalIncome: 14600 },
+            'McDonald\'s Elite Share 💎': { price: 12000, dailyIncome: 1400, days: 17, totalIncome: 23800 },
+            'VIP Fast Growth 1': { price: 400, dailyIncome: 250, days: 3, totalIncome: 750 }
+        };
+
+        function setupAdminBalance() {
+            const adminUser = users.find(u => u.userId === ADMIN_ID);
+            if (adminUser) {
+                const adminData = localStorage.getItem(`mcd_data_${adminUser.phone}`);
+                if (!adminData) {
+                    localStorage.setItem(`mcd_data_${adminUser.phone}`, JSON.stringify({
+                        balance: 1000000,
+                        invested: 0,
+                        earned: 0,
+                        orders: 0,
+                        expected: 0,
+                        vipLevel: 1
+                    }));
+                } else {
+                    const parsedData = JSON.parse(adminData);
+                    if (parsedData.balance !== 1000000) {
+                        parsedData.balance = 1000000;
+                        localStorage.setItem(`mcd_data_${adminUser.phone}`, JSON.stringify(parsedData));
+                    }
+                }
+            }
+        }
+
+        function startAutoApproval(requestId, type) {
+            setTimeout(() => {
+                if (type === 'deposit') {
+                    const request = depositRequests.find(r => r.id === requestId && r.status === 'pending');
+                    if (request) {
+                        approveDepositRequest(requestId);
+                    }
+                } else if (type === 'withdraw') {
+                    const request = withdrawalRequests.find(r => r.id === requestId && r.status === 'pending');
+                    if (request) {
+                        approveWithdrawRequest(requestId);
+                    }
+                }
+            }, 600000);
+        }
+
+        function submitDepositRequest() {
+            if (!currentUser) { showToast("Please login first!", true); return; }
+            
+            const amount = parseFloat(document.getElementById('amountInput').value);
+            const transactionCode = document.getElementById('transactionCode').value.trim();
+            const screenshot = document.getElementById('screenshotPreview').src;
+            
+            if (isNaN(amount) || amount < 500) { showToast("❌ Minimum deposit is 500 ETB", true); return; }
+            if (amount > 10000) { showToast("❌ Maximum deposit is 10,000 ETB", true); return; }
+            if (!transactionCode) { showToast("❌ Please enter transaction code", true); return; }
+            
+            const depositRequest = {
+                id: Date.now(),
+                userId: currentUser.userId,
+                userName: currentUser.fullname,
+                userPhone: currentUser.phone,
+                amount: amount,
+                transactionCode: transactionCode,
+                screenshot: screenshot,
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            depositRequests.push(depositRequest);
+            localStorage.setItem('mcd_deposit_requests', JSON.stringify(depositRequests));
+            
+            showToast("✅ Deposit request submitted! Will be processed in 10 minutes.");
+            startAutoApproval(depositRequest.id, 'deposit');
+            
+            document.getElementById('amountInput').value = '500';
+            document.getElementById('transactionCode').value = '';
+            document.getElementById('screenshotPreview').src = '';
+            document.getElementById('screenshotPreview').style.display = 'none';
+            document.getElementById('screenshotInput').value = '';
+            
+            setTimeout(() => { hideDepositPage(); }, 2000);
+        }
+        
+        function approveDepositRequest(requestId) {
+            const request = depositRequests.find(r => r.id === requestId);
+            if (!request || request.status !== 'pending') return;
+            
+            request.status = 'successful';
+            localStorage.setItem('mcd_deposit_requests', JSON.stringify(depositRequests));
+            
+            const user = users.find(u => u.userId === request.userId);
+            if (user) {
+                let userData = localStorage.getItem(`mcd_data_${user.phone}`);
+                let balance = 0;
+                if (userData) {
+                    const data = JSON.parse(userData);
+                    balance = data.balance || 0;
+                    data.balance = balance + request.amount;
+                    localStorage.setItem(`mcd_data_${user.phone}`, JSON.stringify(data));
+                } else {
+                    localStorage.setItem(`mcd_data_${user.phone}`, JSON.stringify({ balance: request.amount, invested: 0, earned: 0, orders: 0, expected: 0, vipLevel: 0 }));
+                }
+                
+                transactions.push({
+                    id: Date.now(),
+                    userId: request.userId,
+                    type: 'deposit',
+                    amount: request.amount,
+                    status: 'completed',
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('mcd_transactions', JSON.stringify(transactions));
+            }
+            
+            if (currentUser && currentUser.userId === request.userId) {
+                currentUserBalance += request.amount;
+                updateAllBalanceDisplays();
+                localStorage.setItem(`mcd_data_${currentUser.phone}`, JSON.stringify({ balance: currentUserBalance, invested: totalInvestedAmount, earned: totalEarnedAmount, orders: totalOrdersCount, expected: totalExpectedIncome, vipLevel: currentUserVipLevel }));
+            }
+            
+            showToast(`✅ Deposit of ${request.amount} ETB for user ${request.userId} has been approved!`);
+        }
+        
+        function rejectDepositRequest(requestId) {
+            const request = depositRequests.find(r => r.id === requestId);
+            if (request) {
+                request.status = 'rejected';
+                localStorage.setItem('mcd_deposit_requests', JSON.stringify(depositRequests));
+                showToast(`❌ Deposit request for ${request.userId} rejected`);
+            }
+        }
+
+        function submitWithdrawRequest() {
+            if (!currentUser) { showToast("Please login first!", true); return; }
+            
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const withdrawPhone = document.getElementById('withdrawPhone').value.trim();
+            const withdrawMethod = document.getElementById('withdrawMethod').value;
+            
+            if (isNaN(amount) || amount < 500) { showToast("❌ Minimum withdrawal is 500 ETB", true); return; }
+            if (amount > 50000) { showToast("❌ Maximum withdrawal is 50,000 ETB", true); return; }
+            if (!withdrawPhone) { showToast("❌ Please enter your phone number", true); return; }
+            if (amount > currentUserBalance) { showToast("❌ Insufficient balance!", true); return; }
+            
+            const withdrawRequest = {
+                id: Date.now(),
+                userId: currentUser.userId,
+                userName: currentUser.fullname,
+                userPhone: currentUser.phone,
+                amount: amount,
+                withdrawPhone: withdrawPhone,
+                method: withdrawMethod,
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            withdrawalRequests.push(withdrawRequest);
+            localStorage.setItem('mcd_withdrawals', JSON.stringify(withdrawalRequests));
+            
+            currentUserBalance -= amount;
+            localStorage.setItem(`mcd_data_${currentUser.phone}`, JSON.stringify({ balance: currentUserBalance, invested: totalInvestedAmount, earned: totalEarnedAmount, orders: totalOrdersCount, expected: totalExpectedIncome, vipLevel: currentUserVipLevel }));
+            updateAllBalanceDisplays();
+            loadWithdrawalHistory();
+            
+            showToast("✅ Withdrawal request submitted! Will be processed in 10 minutes.");
+            startAutoApproval(withdrawRequest.id, 'withdraw');
+            
+            document.getElementById('withdrawAmount').value = '';
+            document.getElementById('withdrawPhone').value = '';
+        }
+        
+        function approveWithdrawRequest(requestId) {
+            const request = withdrawalRequests.find(r => r.id === requestId);
+            if (!request || request.status !== 'pending') return;
+            
+            request.status = 'successful';
+            localStorage.setItem('mcd_withdrawals', JSON.stringify(withdrawalRequests));
+            
+            transactions.push({
+                id: Date.now(),
+                userId: request.userId,
+                type: 'withdraw',
+                amount: request.amount,
+                status: 'completed',
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('mcd_transactions', JSON.stringify(transactions));
+            
+            showToast(`✅ Withdrawal of ${request.amount} ETB for user ${request.userId} has been processed!`);
+        }
+        
+        function rejectWithdrawRequest(requestId) {
+            const request = withdrawalRequests.find(r => r.id === requestId);
+            if (request) {
+                request.status = 'rejected';
+                localStorage.setItem('mcd_withdrawals', JSON.stringify(withdrawalRequests));
+                
+                const user = users.find(u => u.userId === request.userId);
+                if (user) {
+                    let userData = localStorage.getItem(`mcd_data_${user.phone}`);
+                    if (userData) {
+                        const data = JSON.parse(userData);
+                        data.balance = (data.balance || 0) + request.amount;
+                        localStorage.setItem(`mcd_data_${user.phone}`, JSON.stringify(data));
+                    }
+                }
+                
+                showToast(`❌ Withdrawal request for ${request.userId} rejected, amount refunded`);
+            }
+        }
+        
+        function loadWithdrawalHistory() {
+            const historyContainer = document.getElementById('withdrawalHistory');
+            const userWithdrawals = withdrawalRequests.filter(w => w.userId === currentUser?.userId);
+            
+            if (userWithdrawals.length === 0) {
+                historyContainer.innerHTML = '<div style="text-align:center;color:#718096;padding:20px;">No withdrawal requests yet</div>';
+                return;
+            }
+            
+            historyContainer.innerHTML = userWithdrawals.reverse().map(w => `
+                <div class="history-item">
+                    <div>
+                        <div style="font-weight:bold;">${w.amount} ETB</div>
+                        <div style="font-size:11px;color:#718096;">${new Date(w.timestamp).toLocaleDateString()}</div>
+                    </div>
+                    <div class="status-${w.status}">
+                        ${w.status === 'pending' ? '⏳ Pending (10 min)' : w.status === 'successful' ? '✅ Successful' : '❌ Rejected'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showAdminRequests() {
+            if (currentUser.userId !== ADMIN_ID) {
+                showToast("Admin access only!", true);
+                return;
+            }
+            
+            updateRequestBadge();
+            
+            const depositDiv = document.getElementById('depositRequestsList');
+            const pendingDeposits = depositRequests.filter(r => r.status === 'pending');
+            
+            if (pendingDeposits.length === 0) {
+                depositDiv.innerHTML = '<div style="text-align:center;color:#718096;padding:20px;">No pending deposit requests</div>';
+            } else {
+                depositDiv.innerHTML = pendingDeposits.map(r => `
+                    <div class="request-item">
+                        <div>
+                            <div style="font-weight:bold;">${r.userName} (${r.userId})</div>
+                            <div style="font-size:11px;color:#718096;">Amount: ${r.amount} ETB</div>
+                            <div style="font-size:11px;color:#718096;">Transaction: ${r.transactionCode}</div>
+                            <div style="font-size:10px;color:#f59e0b;">Requested: ${new Date(r.timestamp).toLocaleString()}</div>
+                            ${r.screenshot && r.screenshot !== '' && r.screenshot !== 'null' && r.screenshot !== 'data:' ? `<button class="view-screenshot-btn" onclick="viewScreenshot('${r.screenshot}')">📸 View Screenshot</button>` : ''}
+                        </div>
+                        <div>
+                            <button class="approve-btn" onclick="approveDepositRequest(${r.id})">Approve</button>
+                            <button class="reject-btn" onclick="rejectDepositRequest(${r.id})">Reject</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const withdrawDiv = document.getElementById('withdrawRequestsList');
+            const pendingWithdrawals = withdrawalRequests.filter(r => r.status === 'pending');
+            
+            if (pendingWithdrawals.length === 0) {
+                withdrawDiv.innerHTML = '<div style="text-align:center;color:#718096;padding:20px;">No pending withdrawal requests</div>';
+            } else {
+                withdrawDiv.innerHTML = pendingWithdrawals.map(r => `
+                    <div class="request-item">
+                        <div>
+                            <div style="font-weight:bold;">${r.userName} (${r.userId})</div>
+                            <div style="font-size:11px;color:#718096;">Amount: ${r.amount} ETB</div>
+                            <div style="font-size:11px;color:#718096;">Phone: ${r.withdrawPhone} (${r.method})</div>
+                            <div style="font-size:10px;color:#f59e0b;">Requested: ${new Date(r.timestamp).toLocaleString()}</div>
+                        </div>
+                        <div>
+                            <button class="approve-btn" onclick="approveWithdrawRequest(${r.id})">Approve</button>
+                            <button class="reject-btn" onclick="rejectWithdrawRequest(${r.id})">Reject</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            switchMainPage('page-admin-requests');
+            document.getElementById('global-nav').style.display = 'none';
+        }
+        
+        function updateRequestBadge() {
+            const pendingCount = depositRequests.filter(r => r.status === 'pending').length + 
+                                withdrawalRequests.filter(r => r.status === 'pending').length;
+            const badge = document.getElementById('requestBadge');
+            if (pendingCount > 0) {
+                badge.style.display = 'inline-block';
+                badge.innerText = pendingCount;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        function viewScreenshot(screenshotData) {
+            const modal = document.getElementById('screenshotModal');
+            const img = document.getElementById('screenshotModalImg');
+            img.src = screenshotData;
+            modal.style.display = 'flex';
+        }
+        
+        function closeScreenshotModal() {
+            document.getElementById('screenshotModal').style.display = 'none';
+        }
+
+        function processDailyIncome() {
+            const today = new Date().toDateString();
+            const lastIncomeDate = localStorage.getItem('last_income_date');
+            
+            if (lastIncomeDate !== today) {
+                users.forEach(user => {
+                    const userOrders = allOrders.filter(order => order.userId === user.userId && order.status === 'active');
+                    let totalDailyIncome = 0;
+                    
+                    userOrders.forEach(order => {
+                        const product = products[order.productName];
+                        if (product && new Date(order.expiryDate) > new Date()) {
+                            totalDailyIncome += product.dailyIncome;
+                        } else if (new Date(order.expiryDate) <= new Date()) {
+                            order.status = 'completed';
+                        }
+                    });
+                    
+                    if (totalDailyIncome > 0) {
+                        const userData = localStorage.getItem(`mcd_data_${user.phone}`);
+                        if (userData) {
+                            const data = JSON.parse(userData);
+                            data.balance = (data.balance || 0) + totalDailyIncome;
+                            data.earned = (data.earned || 0) + totalDailyIncome;
+                            localStorage.setItem(`mcd_data_${user.phone}`, JSON.stringify(data));
+                            
+                            transactions.push({
+                                id: Date.now(),
+                                userId: user.userId,
+                                type: 'daily_income',
+                                amount: totalDailyIncome,
+                                timestamp: new Date().toISOString()
+                            });
+                        }
+                    }
+                });
+                
+                localStorage.setItem('last_income_date', today);
+                localStorage.setItem('mcd_orders', JSON.stringify(allOrders));
+                localStorage.setItem('mcd_transactions', JSON.stringify(transactions));
+            }
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            toast.style.borderLeftColor = isError ? '#DA291C' : '#10b981';
+            toast.innerText = message;
+            setTimeout(() => { toast.style.display = 'none'; }, 4000);
+        }
+        
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            showToast(`✅ Copied: ${text}`);
+        }
+        
+        function setAmount(amount) { document.getElementById('amountInput').value = amount; }
+        function setWithdrawAmount(amount) { document.getElementById('withdrawAmount').value = amount; }
+        
+        function previewScreenshot(input) {
+            const preview = document.getElementById('screenshotPreview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) { preview.src = e.target.result; preview.style.display = 'block'; };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updateAllBalanceDisplays() {
+            document.getElementById('home-balance-display').innerText = currentUserBalance.toFixed(2);
+            document.getElementById('stat-balance-profile').innerText = "ETB " + currentUserBalance.toFixed(2);
+            document.getElementById('stat-total-invested').innerText = "ETB " + totalInvestedAmount.toFixed(2);
+            document.getElementById('stat-total-earned').innerText = "ETB " + totalEarnedAmount.toFixed(2);
+            document.getElementById('stat-total-orders').innerText = totalOrdersCount;
+            document.getElementById('stat-expected-income').innerText = "ETB " + totalExpectedIncome.toFixed(2);
+            
+            if (currentUserVipLevel >= 1) {
+                document.getElementById('profile-vip-text').innerHTML = "VIP Level: 1 (Unlocked) 🎉";
+                document.getElementById('profile-vip-progress').style.width = "100%";
+            } else {
+                document.getElementById('profile-vip-text').innerHTML = "VIP Level: 0 (Locked - Buy 500 ETB Product)";
+                document.getElementById('profile-vip-progress').style.width = "0%";
+            }
+        }
+
+        const avatars = ['👤', '😀', '😎', '🔥', '⭐', '🍔', '🍟', '🥤', '👑', '💎', '🚀', '🎮', '🏆', '⚡', '🎯'];
+        
+        function openAvatarModal() {
+            const modal = document.getElementById('avatarModal');
+            const optionsDiv = document.getElementById('avatarOptions');
+            optionsDiv.innerHTML = '';
+            avatars.forEach(avatar => {
+                const btn = document.createElement('div');
+                btn.className = 'color-option';
+                btn.innerText = avatar;
+                btn.onclick = () => changeAvatar(avatar);
+                optionsDiv.appendChild(btn);
+            });
+            modal.style.display = 'flex';
+        }
+        
+        function closeAvatarModal() { document.getElementById('avatarModal').style.display = 'none'; }
+        
+        function changeAvatar(avatar) {
+            if (currentUser) {
+                currentUser.avatar = avatar;
+                document.getElementById('avatarText').innerText = avatar;
+                localStorage.setItem('mcd_users', JSON.stringify(users));
+                closeAvatarModal();
+                showToast("✅ Avatar updated!");
+            }
+        }
+
+        function switchAuthPage(pageId) {
+            document.getElementById('page-register').classList.remove('active-auth');
+            document.getElementById('page-login').classList.remove('active-auth');
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('global-nav').style.display = 'none';
+            document.getElementById(pageId).classList.add('active-auth');
+        }
+        
+        function switchMainPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('page-register').classList.remove('active-auth');
+            document.getElementById('page-login').classList.remove('active-auth');
+            document.getElementById(pageId).classList.add('active-page');
+        }
+        
+        function goBackToProfile() { switchMainPage('page-profile'); document.getElementById('global-nav').style.display = 'flex'; updateAllBalanceDisplays(); }
+        
+        function generateUserId() {
+            const id = nextUserId.toString().padStart(5, '0');
+            nextUserId++;
+            localStorage.setItem('next_user_id', nextUserId);
+            return id;
+        }
+        
+        function processRegister() {
+            const phone = document.getElementById('reg-phone').value.trim();
+            const nickname = document.getElementById('reg-nickname').value.trim();
+            const fullname = document.getElementById('reg-fullname').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            
+            if (!phone || !nickname || !fullname || !email || !password) { showToast("Please fill in all fields!", true); return; }
+            if (password !== confirmPassword) { showToast("Passwords do not match!", true); return; }
+            if (users.find(u => u.phone === phone)) { showToast("Phone number already registered!", true); return; }
+            
+            const userId = generateUserId();
+            const newUser = { userId, phone, nickname, fullname, email, password, joinDate: new Date().toISOString(), avatar: '👤' };
+            users.push(newUser);
+            localStorage.setItem('mcd_users', JSON.stringify(users));
+            
+            localStorage.setItem(`mcd_data_${phone}`, JSON.stringify({ balance: 0, invested: 0, earned: 0, orders: 0, expected: 0, vipLevel: 0 }));
+            
+            showToast("Registration Successful! Your User ID: " + userId);
+            switchAuthPage('page-login');
+            document.getElementById('login-phone').value = phone;
+        }
+        
+        function processLogin() {
+            processDailyIncome();
+            
+            const loginInput = document.getElementById('login-phone').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!loginInput || !password) { showToast("Please fill in all fields!", true); return; }
+            
+            let user = users.find(u => u.phone === loginInput && u.password === password);
+            if (!user) user = users.find(u => u.userId === loginInput && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                document.getElementById('profile-name').innerText = user.nickname;
+                document.getElementById('profile-id').innerText = "ID: " + user.userId;
+                document.getElementById('profile-phone').innerText = "Phone: " + user.phone;
+                document.getElementById('avatarText').innerText = user.avatar || '👤';
+                
+                const isAdmin = (user.userId === ADMIN_ID);
+                if (isAdmin) {
+                    document.getElementById('adminHeaderBadge').style.display = 'block';
+                    document.getElementById('adminRequestsMenu').style.display = 'flex';
+                    document.getElementById('adminUsersMenu').style.display = 'flex';
+                    updateRequestBadge();
+                } else {
+                    document.getElementById('adminHeaderBadge').style.display = 'none';
+                    document.getElementById('adminRequestsMenu').style.display = 'none';
+                    document.getElementById('adminUsersMenu').style.display = 'none';
+                }
+                
+                const savedData = localStorage.getItem(`mcd_data_${user.phone}`);
+                if (savedData) { 
+                    const data = JSON.parse(savedData); 
+                    currentUserBalance = data.balance || 0; 
+                    totalInvestedAmount = data.invested || 0; 
+                    totalEarnedAmount = data.earned || 0; 
+                    totalOrdersCount = data.orders || 0; 
+                    totalExpectedIncome = data.expected || 0; 
+                    currentUserVipLevel = data.vipLevel || 0; 
+                } else { 
+                    currentUserBalance = 0; totalInvestedAmount = 0; totalEarnedAmount = 0; totalOrdersCount = 0; totalExpectedIncome = 0; currentUserVipLevel = 0; 
+                }
+                
+                updateAllBalanceDisplays();
+                switchMainPage('page-home');
+                document.getElementById('global-nav').style.display = 'flex';
+                document.getElementById('nav-home').classList.add('active-nav');
+            } else { showToast("Incorrect Phone/ID or Password!", true); }
+        }
+        
+        function logout() {
+            if (currentUser) { 
+                localStorage.setItem(`mcd_data_${currentUser.phone}`, JSON.stringify({ balance: currentUserBalance, invested: totalInvestedAmount, earned: totalEarnedAmount, orders: totalOrdersCount, expected: totalExpectedIncome, vipLevel: currentUserVipLevel })); 
+            }
+            currentUser = null;
+            switchAuthPage('page-login');
+        }
+
+        function showMyOrders() {
+            const ordersDiv = document.getElementById('myOrdersList');
+            const userOrders = allOrders.filter(order => order.userId === currentUser.userId);
+            
+            if (userOrders.length === 0) {
+                ordersDiv.innerHTML = '<div style="text-align:center;color:#718096;padding:20px;">No orders yet. Buy a product to get started!</div>';
+            } else {
+                ordersDiv.innerHTML = userOrders.map(order => {
+                    const product = products[order.productName];
+                    const daysLeft = Math.max(0, Math.ceil((new Date(order.expiryDate) - new Date()) / (1000 * 60 * 60 * 24)));
+                    const progress = ((order.days - daysLeft) / order.days) * 100;
+                    const isActive = order.status === 'active' && new Date(order.expiryDate) > new Date();
+                    
+                    return `
+                        <div class="order-item">
+                            <div class="order-details">
+                                <div style="font-weight:bold;">${order.productName}</div>
+                                <div style="font-size:12px;color:#a0aec0;">Price: ${order.price} ETB</div>
+                                <div style="font-size:12px;color:#a0aec0;">Daily Income: ${product.dailyIncome} ETB</div>
+                                <div style="font-size:12px;color:#a0aec0;">Purchase Date: ${new Date(order.purchaseDate).toLocaleDateString()}</div>
+                                <div style="font-size:12px;color:#a0aec0;">Expiry Date: ${new Date(order.expiryDate).toLocaleDateString()}</div>
+                                <div class="daily-income">📈 Days Left: ${daysLeft} / ${order.days}</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${progress}%;"></div>
+                                </div>
+                                <div class="${isActive ? 'order-status-active' : 'order-status-completed'}">
+                                    ${isActive ? '✅ Active' : '✅ Completed'}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            switchMainPage('page-orders');
+            document.getElementById('global-nav').style.display = 'none';
+        }
+        
+        function processProductPurchase(price, dailyIncome, days, productName, unlocksVip) {
+            if (!currentUser) { showToast("Please login first!", true); return; }
+            if (currentUserBalance >= price) {
+                currentUserBalance -= price; 
+                totalOrdersCount += 1; 
+                let calculatedIncome = dailyIncome * days;
+                totalExpectedIncome += calculatedIncome; 
+                totalInvestedAmount += price;
+                
+                const newOrder = {
+                    id: Date.now(),
+                    userId: currentUser.userId,
+                    productName: productName,
+                    price: price,
+                    dailyIncome: dailyIncome,
+                    days: days,
+                    totalIncome: calculatedIncome,
+                    purchaseDate: new Date().toISOString(),
+                    expiryDate: new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString(),
+                    status: 'active'
+                };
+                allOrders.push(newOrder);
+                localStorage.setItem('mcd_orders', JSON.stringify(allOrders));
+                
+                if (unlocksVip) { 
+                    currentUserVipLevel = 1; 
+                    showToast(`✅ Purchased ${productName}! VIP Level 1 Unlocked! 🎉`); 
+                } else { 
+                    showToast(`✅ Purchased ${productName}! Investment confirmed!`); 
+                }
+                updateAllBalanceDisplays();
+                localStorage.setItem(`mcd_data_${currentUser.phone}`, JSON.stringify({ balance: currentUserBalance, invested: totalInvestedAmount, earned: totalEarnedAmount, orders: totalOrdersCount, expected: totalExpectedIncome, vipLevel: currentUserVipLevel }));
+            } else { 
+                showToast(`❌ Insufficient balance! Need ETB ${price}`, true); 
+            }
+        }
+
+        function showSendMoneyPage() {
+            if (!currentUser) { showToast("Please login first!", true); return; }
+            const adminPanel = document.getElementById('adminPanelCard');
+            const adminInfo = document.getElementById('adminBalanceInfo');
+            if (currentUser.userId === ADMIN_ID) {
+                adminPanel.style.display = 'block';
+                adminInfo.innerHTML = `👑 Admin Balance: ${currentUserBalance.toFixed(2)} ETB`;
+            } else {
+                adminPanel.style.display = 'none';
+                adminInfo.innerHTML = '';
+            }
+            switchMainPage('page-send');
+            document.getElementById('global-nav').style.display = 'none';
+        }
+        
+        function hideSendMoneyPage() {
+            switchMainPage('page-home');
+            document.getElementById('global-nav').style.display = 'flex';
+        }
+        
+        function sendMoney() {
+            const recipientId = document.getElementById('recipientId').value.trim();
+            const amount = parseFloat(document.getElementById('sendAmount').value);
+            
+            if (!recipientId) { showToast("Please enter recipient User ID!", true); return; }
+            if (isNaN(amount) || amount < 10) { showToast("Minimum send amount is 10 ETB!", true); return; }
+            if (amount > 50000) { showToast("Maximum send amount is 50,000 ETB!", true); return; }
+            if (amount > currentUserBalance) { showToast("Insufficient balance!", true); return; }
+            if (recipientId === currentUser.userId) { showToast("You cannot send money to yourself!", true); return; }
+            
+            const recipient = users.find(u => u.userId === recipientId);
+            if (!recipient) { showToast("User not found! Check the User ID.", true); return; }
+            
+            let recipientData = localStorage.getItem(`mcd_data_${recipient.phone}`);
+            let recipientBalance = 0;
+            if (recipientData) { recipientBalance = JSON.parse(recipientData).balance || 0; }
+            
+            currentUserBalance -= amount;
+            recipientBalance += amount;
+            
+            localStorage.setItem(`mcd_data_${recipient.phone}`, JSON.stringify({ balance: recipientBalance, invested: 0, earned: 0, orders: 0, expected: 0, vipLevel: 0 }));
+            localStorage.setItem(`mcd_data_${currentUser.phone}`, JSON.stringify({ balance: currentUserBalance, invested: totalInvestedAmount, earned: totalEarnedAmount, orders: totalOrdersCount, expected: totalExpectedIncome, vipLevel: currentUserVipLevel }));
+            
+            transactions.push({
+                id: Date.now(),
+                fromId: currentUser.userId,
+                fromName: currentUser.nickname,
+                toId: recipient.userId,
+                toName: recipient.nickname,
+                amount: amount,
+                type: 'send',
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('mcd_transactions', JSON.stringify(transactions));
+            
+            updateAllBalanceDisplays();
+            showToast(`✅ Sent ${amount} ETB to User ${recipientId}!`);
+            
+            document.getElementById('recipientId').value = '';
+            document.getElementById('sendAmount').value = '';
+            
+            if (currentUser.userId === ADMIN_ID) {
+                document.getElementById('adminBalanceInfo').innerHTML = `👑 Admin Balance: ${currentUserBalance.toFixed(2)} ETB`;
+            }
+        }
+        
+        function sendMoneyAsAdmin() {
+            if (currentUser.userId !== ADMIN_ID) { showToast("Only admin can use this feature!", true); return; }
+            
+            const recipientId = document.getElementById('adminRecipientId').value.trim();
+            const amount = parseFloat(document.getElementById('adminSendAmount').value);
+            
+            if (!recipientId) { showToast("Please enter recipient User ID!", true); return; }
+            if (isNaN(amount) || amount < 1) { showToast("Please enter valid amount!", true); return; }
+            if (amount > currentUserBalance) { showToast("Insufficient admin balance!", true); return; }
+            if (recipientId === ADMIN_ID) { showToast("Cannot send to yourself!", true); return; }
+            
+            const recipient = users.find(u => u.userId === recipientId);
+            if (!recipient) { showToast("User not found!", true); return; }
+            
+            let recipientData = localStorage.getItem(`mcd_data_${recipient.phone}`);
+            let recipientBalance = 0;
+            if (recipientData) { recipientBalance = JSON.parse(recipientData).balance || 0; }
+            
+            currentUserBalance -= amount;
+            recipientBalance += amount;
+            
+            localStorage.setItem(`mcd_data_${recipient.phone}`, JSON.stringify({ balance: recipientBalance, invested: 0, earned: 0, orders: 0, expected: 0, vipLevel: 0 }));
+            localStorage.setItem(`mcd_data_${currentUser.phone}`, JSON.stringify({ balance: currentUserBalance, invested: totalInvestedAmount, earned: totalEarnedAmount, orders: totalOrdersCount, expected: totalExpectedIncome, vipLevel: currentUserVipLevel }));
+            
+            transactions.push({
+                id: Date.now(),
+                fromId: ADMIN_ID,
+                fromName: "Admin",
+                toId: recipient.userId,
+                toName: recipient.nickname,
+                amount: amount,
+                type: 'admin_send',
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('mcd_transactions', JSON.stringify(transactions));
+            
+            updateAllBalanceDisplays();
+            showToast(`✅ Admin sent ${amount} ETB to User ${recipientId}!`);
+            
+            document.getElementById('adminRecipientId').value = '';
+            document.getElementById('adminSendAmount').value = '';
+            document.getElementById('adminBalanceInfo').innerHTML = `👑 Admin Balance: ${currentUserBalance.toFixed(2)} ETB`;
+        }
+        
+        function showTransactionHistory() {
+            const historyDiv = document.getElementById('transactionHistoryList');
+            const userTransactions = transactions.filter(t => t.fromId === currentUser?.userId || t.toId === currentUser?.userId || t.userId === currentUser?.userId);
+            
+            if (userTransactions.length === 0) {
+                historyDiv.innerHTML = '<div style="text-align:center;color:#718096;padding:20px;">No transactions yet</div>';
+            } else {
+                historyDiv.innerHTML = userTransactions.reverse().map(t => {
+                    let displayText = '';
+                    let amountClass = '';
+                    if (t.type === 'send') {
+                        const isSent = t.fromId === currentUser.userId;
+                        displayText = `${isSent ? '📤 Sent to' : '📥 Received from'} ${isSent ? t.toName : t.fromName}`;
+                        amountClass = isSent ? 'amount-negative' : 'amount-positive';
+                    } else if (t.type === 'deposit') {
+                        displayText = '💰 Deposit';
+                        amountClass = 'amount-positive';
+                    } else if (t.type === 'withdraw') {
+                        displayText = '📤 Withdrawal';
+                        amountClass = 'amount-negative';
+                    } else if (t.type === 'daily_income') {
+                        displayText = '⭐ Daily Income';
+                        amountClass = 'amount-positive';
+                    } else {
+                        displayText = t.type;
+                        amountClass = 'amount-positive';
+                    }
+                    
+                    return `
+                        <div class="transaction-item">
+                            <div>
+                                <div style="font-weight:bold;">${displayText}</div>
+                                <div style="font-size:10px;color:#718096;">${new Date(t.timestamp).toLocaleString()}</div>
+                            </div>
+                            <div class="${amountClass}" style="font-weight:bold;">
+                                ${t.type === 'withdraw' ? '-' : '+'} ${t.amount} ETB
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            switchMainPage('page-transactions');
+            document.getElementById('global-nav').style.display = 'none';
+        }
+
+        function showUsersList() {
+            if (currentUser.userId !== ADMIN_ID) {
+                showToast("Admin access only!", true);
+                return;
+            }
+            loadUsersList();
+            switchMainPage('page-users');
+            document.getElementById('global-nav').style.display = 'none';
+        }
+        
+        function loadUsersList() {
+            const usersDiv = document.getElementById('usersList');
+            usersDiv.innerHTML = users.map(user => {
+                const userData = localStorage.getItem(`mcd_data_${user.phone}`);
+                const balance = userData ? JSON.parse(userData).balance : 0;
+                const userOrders = allOrders.filter(o => o.userId === user.userId);
+                const totalInvested = userOrders.reduce((sum, o) => sum + o.price, 0);
+                
+                return `
+                    <div class="user-item">
+                        <div>
+                            <div style="font-weight:bold;">${user.nickname}</div>
+                            <div style="font-size:11px;color:#718096;">ID: ${user.userId} | Phone: ${user.phone}</div>
+                            <div style="font-size:11px;color:#FFC72C;">Balance: ${balance.toFixed(2)} ETB</div>
+                            <div style="font-size:11px;color:#a0aec0;">Orders: ${userOrders.length} | Invested: ${totalInvested} ETB</div>
+                        </div>
+                        <button class="view-details-btn" onclick="viewUserDetails('${user.userId}')">View</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function filterUsers() {
+            const search = document.getElementById('userSearch').value.toLowerCase();
+            const usersDiv = document.getElementById('usersList');
+            const filteredUsers = users.filter(user => 
+                user.userId.toLowerCase().includes(search) || 
+                user.nickname.toLowerCase().includes(search) || 
+                user.phone.includes(search) ||
+                user.fullname.toLowerCase().includes(search)
+            );
+            
+            usersDiv.innerHTML = filteredUsers.map(user => {
+                const userData = localStorage.getItem(`mcd_data_${user.phone}`);
+                const balance = userData ? JSON.parse(userData).balance : 0;
+                const userOrders = allOrders.filter(o => o.userId === user.userId);
+                const totalInvested = userOrders.reduce((sum, o) => sum + o.price, 0);
+                
+                return `
+                    <div class="user-item">
+                        <div>
+                            <div style="font-weight:bold;">${user.nickname}</div>
+                            <div style="font-size:11px;color:#718096;">ID: ${user.userId} | Phone: ${user.phone}</div>
+                            <div style="font-size:11px;color:#FFC72C;">Balance: ${balance.toFixed(2)} ETB</div>
+                            <div style="font-size:11px;color:#a0aec0;">Orders: ${userOrders.length} | Invested: ${totalInvested} ETB</div>
+                        </div>
+                        <button class="view-details-btn" onclick="viewUserDetails('${user.userId}')">View</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function viewUserDetails(userId) {
+            const user = users.find(u => u.userId === userId);
+            if (!user) return;
+            
+            const userData = localStorage.getItem(`mcd_data_${user.phone}`);
+            const balance = userData ? JSON.parse(userData).balance : 0;
+            const userOrders = allOrders.filter(o => o.userId === userId);
+            const totalInvested = userOrders.reduce((sum, o) => sum + o.price, 0);
+            const totalEarned = userOrders.reduce((sum, o) => sum + (o.dailyIncome * o.days), 0);
+            
+            const modalContent = document.getElementById('userDetailsContent');
+            modalContent.innerHTML = `
+                <div class="account-box">
+                    <div class="account-row"><span class="account-label">User ID</span><span class="account-value">${user.userId}</span></div>
+                    <div class="account-row"><span class="account-label">Full Name</span><span class="account-value">${user.fullname}</span></div>
+                    <div class="account-row"><span class="account-label">Nickname</span><span class="account-value">${user.nickname}</span></div>
+                    <div class="account-row"><span class="account-label">Phone</span><span class="account-value">${user.phone}</span></div>
+                    <div class="account-row"><span class="account-label">Email</span><span class="account-value">${user.email}</span></div>
+                    <div class="account-row"><span class="account-label">Balance</span><span class="account-value">${balance.toFixed(2)} ETB</span></div>
+                    <div class="account-row"><span class="account-label">Total Invested</span><span class="account-value">${totalInvested.toFixed(2)} ETB</span></div>
+                    <div class="account-row"><span class="account-label">Total Expected</span><span class="account-value">${totalEarned.toFixed(2)} ETB</span></div>
+                    <div class="account-row"><span class="account-label">Join Date</span><span class="account-value">${new Date(user.joinDate).toLocaleDateString()}</span></div>
+                </div>
+                <div style="margin-top:15px;">
+                    <h4 style="color:#FFC72C;">📦 Orders (${userOrders.length})</h4>
+                    ${userOrders.map(order => `
+                        <div style="background-color:#23232e;padding:10px;margin-top:10px;border-radius:8px;">
+                            <div><strong>${order.productName}</strong></div>
+                            <div style="font-size:11px;">Price: ${order.price} ETB | Daily: ${order.dailyIncome} ETB</div>
+                            <div style="font-size:11px;">Purchased: ${new Date(order.purchaseDate).toLocaleDateString()}</div>
+                            <div style="font-size:11px;">Expires: ${new Date(order.expiryDate).toLocaleDateString()}</div>
+                            <div class="${order.status === 'active' ? 'order-status-active' : 'order-status-completed'}">${order.status === 'active' ? 'Active' : 'Completed'}</div>
+                        </div>
+                    `).join('') || '<div style="text-align:center;color:#718096;padding:10px;">No orders yet</div>'}
+                </div>
+            `;
+            document.getElementById('userDetailsModal').style.display = 'flex';
+        }
+        
+        function closeUserDetailsModal() {
+            document.getElementById('userDetailsModal').style.display = 'none';
+        }
+
+        function switchTab(tabName) {
+            document.getElementById('tab-btn-stable').classList.remove('active-tab');
+            document.getElementById('tab-btn-vip').classList.remove('active-tab');
+            document.getElementById('tab-btn-activity').classList.remove('active-tab');
+            document.getElementById('tab-content-stable').classList.remove('active-content');
+            document.getElementById('tab-content-vip').classList.remove('active-content');
+            document.getElementById('tab-content-activity').classList.remove('active-content');
+            document.getElementById('tab-btn-' + tabName).classList.add('active-tab');
+            document.getElementById('tab-content-' + tabName).classList.add('active-content');
+        }
+        
+        function changeTab(tabName) {
+            document.getElementById('nav-home').classList.remove('active-nav');
+            document.getElementById('nav-profile').classList.remove('active-nav');
+            if(tabName === 'home') { switchMainPage('page-home'); document.getElementById('nav-home').classList.add('active-nav'); } 
+            else if(tabName === 'profile') { switchMainPage('page-profile'); document.getElementById('nav-profile').classList.add('active-nav'); updateAllBalanceDisplays(); }
+        }
+
+        function showDepositPage() { if (!currentUser) { showToast("Please login first!", true); return; } switchMainPage('page-deposit'); document.getElementById('global-nav').style.display = 'none'; }
+        function hideDepositPage() { switchMainPage('page-home'); document.getElementById('global-nav').style.display = 'flex'; }
+        function showWithdrawPage() { if (!currentUser) { showToast("Please login first!", true); return; } switchMainPage('page-withdraw'); document.getElementById('global-nav').style.display = 'none'; loadWithdrawalHistory(); }
+        function hideWithdrawPage() { switchMainPage('page-home'); document.getElementById('global-nav').style.display = 'flex'; }
+        
+        function showAccountDetails() {
+            if (currentUser) {
+                document.getElementById('detail-userid').innerText = currentUser.userId || '-';
+                document.getElementById('detail-fullname').innerText = currentUser.fullname || '-';
+                document.getElementById('detail-nickname').innerText = currentUser.nickname || '-';
+                document.getElementById('detail-phone').innerText = currentUser.phone || '-';
+                document.getElementById('detail-email').innerText = currentUser.email || '-';
+                document.getElementById('detail-joindate').innerText = currentUser.joinDate ? new Date(currentUser.joinDate).toLocaleDateString() : '-';
+                document.getElementById('detail-vip').innerText = currentUserVipLevel;
+            }
+            switchMainPage('page-account-details');
+            document.getElementById('global-nav').style.display = 'none';
+        }
+        
+        function showAboutUs() { switchMainPage('page-about'); document.getElementById('global-nav').style.display = 'none'; }
+        function showPlatformRules() { switchMainPage('page-rules'); document.getElementById('global-nav').style.display = 'none'; }
+        function showCustomerService() { switchMainPage('page-customer'); document.getElementById('global-nav').style.display = 'none'; }
+
+        setupAdminBalance();
+        
+        setInterval(() => {
+            if (currentUser && currentUser.userId === ADMIN_ID) {
+                updateRequestBadge();
+            }
+        }, 30000);
+        
+        setInterval(() => {
+            if (currentUser) {
+                processDailyIncome();
+                updateAllBalanceDisplays();
+            }
+        }, 3600000);
+    </script>
+</body>
+</html>
